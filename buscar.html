@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SupplyMatch - Buscar proveedores</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark barra">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">SupplyMatch</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link active" href="buscar.html">Buscar proveedores</a></li>
+          <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Nosotros y contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <h1>Buscar proveedores</h1>
+    <p>Encuentra proveedores de acuerdo con lo que necesitas comprar.</p>
+
+    <div class="row g-2 mb-4">
+      <div class="col-12 col-md-6">
+        <input id="busqueda" class="form-control" type="text" placeholder="Buscar por producto o proveedor" onkeyup="filtrar()">
+      </div>
+      <div class="col-6 col-md-3">
+        <select id="filtro-categoria" class="form-select" onchange="filtrar()">
+          <option value="">Todas las categorías</option>
+          <option>Abarrotes</option>
+          <option>Papelería</option>
+          <option>Textiles</option>
+          <option>Electrónica</option>
+          <option>Alimentos</option>
+          <option>Limpieza</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <select id="filtro-ubicacion" class="form-select" onchange="filtrar()">
+          <option value="">Toda ubicación</option>
+          <option>Ciudad de México</option>
+          <option>Guadalajara</option>
+          <option>León</option>
+          <option>Monterrey</option>
+          <option>Puebla</option>
+          <option>Tlalnepantla</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" id="lista-proveedores"></div>
+    <p id="sin-resultados" class="text-muted" style="display:none;">No se encontraron proveedores con esa búsqueda.</p>
+  </main>
+
+  <footer class="pie text-center">
+    <p>SupplyMatch © 2026 | contacto@supplymatch.com</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
